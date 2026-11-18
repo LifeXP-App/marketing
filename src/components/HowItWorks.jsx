@@ -44,16 +44,19 @@ export function HowItWorks() {
           </Reveal>
         </div>
 
-        <RevealGroup className="relative">
-          <div
-            aria-hidden
-            className="absolute left-[18px] top-3 bottom-3 w-px bg-border"
-          />
+        <RevealGroup className="relative lg:self-center">
           {STEPS.map((step, i) => (
             <RevealItem
               key={step.title}
               className="relative flex gap-6 pb-10 last:pb-0"
             >
+              {/* connector to the next step; none after the last one */}
+              {i < STEPS.length - 1 && (
+                <span
+                  aria-hidden
+                  className="absolute left-[18px] top-9 bottom-0 w-px bg-border"
+                />
+              )}
               <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-strong bg-bg font-serif text-sm font-semibold text-text">
                 {i + 1}
               </span>

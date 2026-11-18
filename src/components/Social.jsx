@@ -1,7 +1,5 @@
 import { Lock, Users, Trophy } from "@phosphor-icons/react";
 import { Reveal } from "./ui/Reveal.jsx";
-import { PhoneFrame } from "./ui/PhoneFrame.jsx";
-import { BrowserFrame } from "./ui/DeviceFrames.jsx";
 
 const POINTS = [
   { Icon: Trophy, title: "Proof of effort, not performance theater", body: "Share achievements and growth profiles with people who value real progress, not posturing." },
@@ -36,21 +34,18 @@ export function Social() {
           </div>
         </div>
 
-        {/* feed on the web + followers on phone */}
-        <Reveal delay={0.1} className="relative mx-auto w-full max-w-[300px] sm:max-w-[440px]">
-          <BrowserFrame
-            src="/screens/desktop-home.webp"
-            alt="The GamiLife social feed on the web"
-            className="hidden sm:block"
-            width={1868}
-            height={1008}
+        {/* feed on the web + followers on phone (single composite, transparent bg) */}
+        <Reveal delay={0.1} className="mx-auto w-full sm:max-w-136">
+          <img
+            src="/screens/social-devices.webp"
+            alt="The GamiLife community feed on the web, with a followers list open on a phone"
+            width={1849}
+            height={1133}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            className="block h-auto w-full select-none"
           />
-          <div className="mx-auto w-[220px] max-w-[300px] sm:absolute sm:-bottom-8 sm:-right-6 sm:mx-0 sm:w-[150px] lg:w-[168px]">
-            <PhoneFrame
-              src="/screens/followers.webp"
-              alt="GamiLife followers list showing players with mastery titles and life levels"
-            />
-          </div>
         </Reveal>
       </div>
     </section>

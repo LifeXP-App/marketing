@@ -79,7 +79,7 @@ export function Faq() {
 
         <div className="mt-8 flex justify-end">
           <Link
-            to="/faq/your-account/how-to-delete-account"
+            to="/faq/getting-started/what-is-gamilife"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
           >
             View All

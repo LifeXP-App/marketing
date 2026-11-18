@@ -1908,7 +1908,7 @@ export function FaqPage() {
   const article = category?.articles.find((a) => a.slug === articleSlug);
 
   if (!category || !article) {
-    return <Navigate to="/faq/your-account/how-to-delete-account" replace />;
+    return <Navigate to="/faq/getting-started/what-is-gamilife" replace />;
   }
 
   return (
