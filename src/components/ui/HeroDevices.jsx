@@ -78,7 +78,9 @@ function FloatChip({ children, className, color, delay, reduce, period = 5 }) {
         scale: { duration: 0.5, delay, ease: EASE },
         y: { duration: period, repeat: Infinity, ease: "easeInOut", delay },
       }}
-      className={`pointer-events-none absolute flex items-center gap-2 rounded-full border border-border bg-surface-2 px-3.5 py-2 text-sm font-semibold shadow-[0_12px_30px_-12px_rgb(var(--shadow-tint)/0.4)] ${className}`}
+      // will-change + backface-visibility: raster the chip once and move it on
+      // the GPU, so the slow sub-pixel float doesn't make the text shimmer.
+      className={`pointer-events-none absolute flex items-center gap-2 will-change-transform [backface-visibility:hidden] rounded-full border border-border bg-surface-2 px-3.5 py-2 text-sm font-semibold shadow-[0_12px_30px_-12px_rgb(var(--shadow-tint)/0.4)] ${className}`}
     >
       <span className="h-2 w-2 rounded-full" style={{ background: color }} aria-hidden />
       {children}
