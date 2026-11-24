@@ -4,7 +4,7 @@ import { Reveal } from "./ui/Reveal.jsx";
 const POINTS = [
   { Icon: Trophy, title: "Proof of effort, not performance theater", body: "Share achievements and growth profiles with people who value real progress, not posturing." },
   { Icon: Users, title: "Circles around ambition", body: "Encourage discipline, nudge friends mid-session, and build momentum together." },
-  { Icon: Lock, title: "Private or public, you decide", body: "Run GamiLife as a quiet personal engine or an open social environment. You control the exposure." },
+  { Icon: Lock, title: "Choose who can see you", body: "Run GamiLife as a quiet personal engine or an open social environment. You control the exposure." },
 ];
 
 export function Social() {
